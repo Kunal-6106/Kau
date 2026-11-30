@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Preserve and pass on the knowledge behind every craft.">
+  <title>KaushalKatha</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="KaushalKatha home">
+      <span class="mark">क</span>
+      <span><b>KaushalKatha</b><small>THE LIVING CRAFT ARCHIVE</small></span>
+    </a>
+    <p class="side-label">YOUR WORKSPACE</p>
+    <button class="nav active" data-view="home">⌂ <span>Overview</span></button>
+    <button class="nav" data-view="capture">◉ <span>Capture knowledge</span></button>
+    <button class="nav" data-view="library">▤ <span>Knowledge library</span></button>
+    <button class="nav" data-view="learn">✳ <span>Learn from masters</span></button>
+    <div class="sidebar-note"><b>Every craft carries a world.</b><p>Preserve the hands, stories and wisdom behind it.</p></div>
+  </aside>
+
+  <main class="main">
+    <header>
+      <span>Workspace <span class="crumb-separator">/</span> <b id="crumb">Overview</b></span>
+      <span class="status"><i>●</i><span id="backend">Connecting…</span><button id="wisprTop">Wispr Flow guide</button></span>
+    </header>
+
+    <section class="view active" id="home">
+      <div class="hero">
+        <div>
+          <small>A HOME FOR HUMAN KNOW-HOW</small>
+          <h1>Knowledge lives in people.<br><em>Let's keep it alive.</em></h1>
+          <p>Capture the wisdom behind every craft, validate it with its master, and pass it on to the next generation.</p>
+          <button class="primary" data-go="capture">＋ Preserve a skill</button>
+          <button class="text" data-go="library">Explore the archive ↗</button>
+        </div>
+        <div class="pottery" aria-label="Illustration of a handmade clay pot" role="img">
+          <div class="pot"></div><small>TRADITIONAL POTTERY · 01 / 05</small>
+        </div>
+      </div>
+      <div class="section"><small>YOUR KNOWLEDGE SPACE</small><h2>A little wisdom goes a long way.</h2></div>
+      <div class="stats">
+        <article><small>APPROVED GUIDES</small><b id="guideCount">0</b><p>Ready for learners</p></article>
+        <article><small>CRAFT CATEGORIES</small><b>05</b><p>Pottery, weaving, wood & more</p></article>
+        <article><small>KNOWLEDGE STATUS</small><b>Expert-led</b><p>Artisan approval comes first</p></article>
+      </div>
+      <div class="section"><small>GET STARTED</small><h2>Choose your next step.</h2></div>
+      <div class="tiles">
+        <button data-go="capture"><b>◉ Record a master ↗</b><p>Capture a craft, technique or hard-earned lesson.</p></button>
+        <button data-go="library"><b>▤ Browse knowledge ↗</b><p>Explore skills reviewed and approved by artisans.</p></button>
+        <button data-go="learn"><b>✳ Ask a master ↗</b><p>Learn from documented experience, not guesswork.</p></button>
+      </div>
+    </section>
+
+    <section class="view" id="capture">
+      <div class="intro"><small>ARTISAN STUDIO / NEW SESSION</small><h1>Let's preserve what<br><em>you know by heart.</em></h1><p>Speak in the language you're comfortable with. We'll help organise your knowledge without changing its meaning.</p></div>
+      <div class="layout">
+        <div class="panel">
+          <small>01 — YOUR STORY</small><h2>Start with the master.</h2>
+          <div class="fields">
+            <label>CRAFT<select id="craft"><option>Traditional pottery</option><option>Handloom weaving</option><option>Traditional carpentry</option><option>Metalworking</option><option>Other traditional skill</option></select></label>
+            <label>LANGUAGE<select id="language"><option value="hi-IN">Hindi</option><option value="mr-IN">Marathi</option><option value="en-IN">English</option></select></label>
+            <label>ARTISAN NAME<input id="artisan" placeholder="Name of the master artisan"></label>
+            <label>YEARS OF EXPERIENCE<input id="experience" type="number" placeholder="e.g. 30"></label>
+          </div>
+          <label class="consent"><input id="consent" type="checkbox"> I consent to saving this session's transcript and, if recorded, its audio.</label>
+          <div class="rec">
+            <button id="record" aria-label="Start or stop audio recording">●</button>
+            <b id="recTitle">Your story starts with a voice.</b>
+            <p id="recHint">Record audio, or dictate directly into the transcript below.</p>
+            <small id="recState">● READY <span id="timer">00:00</span></small>
+          </div>
+          <div class="wispr"><span><b>Wispr Flow works in this field</b><small>Focus the box, activate Flow with your shortcut, and dictate. Interview answers save automatically as you speak.</small></span><button id="wisprInline">How it works</button></div>
+          <div class="field-head"><label class="field" for="transcript">SESSION TRANSCRIPT</label><button type="button" data-wispr-focus="transcript">Focus for Wispr Flow</button></div>
+          <textarea id="transcript" class="text-entry" rows="6" placeholder="Mujhe mitti ke bartan banane ka 30 saal ka experience hai..."></textarea>
+          <div class="row"><button id="listen" class="outline">▶ Listen</button><button id="extract" class="primary">Organise my knowledge →</button></div>
+        </div>
+        <aside class="side"><small>HOW IT WORKS</small><h2>From spoken wisdom to shared knowledge.</h2><ol><li><b>Tell your story</b><p>Explain your craft naturally.</p></li><li><b>Explore the details</b><p>Answer questions about judgement, materials and mistakes.</p></li><li><b>Review together</b><p>Correct the guide before approval.</p></li><li><b>Pass it forward</b><p>Learners explore only approved knowledge.</p></li></ol><p class="privacy">✳ Your knowledge, your say. You remain the source of truth.</p></aside>
+      </div>
+
+      <div class="panel hidden" id="questions">
+        <small>02 — KNOWLEDGE ELICITATION</small><h2>Let's uncover the craft behind the craft.</h2>
+        <p id="question" class="question"></p>
+        <div class="field-head"><label class="field" for="answer">YOUR ANSWER</label><button type="button" data-wispr-focus="answer">Focus for Wispr Flow</button></div>
+        <textarea id="answer" class="text-entry" rows="3" placeholder="Speak or type your answer"></textarea>
+        <small id="answerSaveState" class="save-state" aria-live="polite"></small>
+        <div class="row"><button id="answerMic" class="outline">◉ Browser dictation</button><button id="skip" class="outline">Skip</button><button id="saveAnswer" class="primary">Save answer →</button></div>
+        <small id="qstatus"></small>
+      </div>
+
+      <div class="panel hidden" id="review">
+        <small>03 — ARTISAN REVIEW · UNAPPROVED DRAFT</small><h2>Your knowledge, in your words.</h2>
+        <p class="muted">Your interview answers were saved as you went. Review every field. AI suggestions are drafts, not verified craft instructions.</p>
+        <button id="aiEnhance" class="outline">✧ Try local AI enhancement (optional)</button>
+        <small id="aiStatus" class="muted">You can approve the guide without local AI. Nothing will wait on a model.</small>
+        <label class="field">GUIDE TITLE<input id="title"></label>
+        <label class="field">MATERIALS & TOOLS<textarea id="materials" rows="3"></textarea></label>
+        <label class="field">STEP-BY-STEP KNOWLEDGE<textarea id="steps" rows="7"></textarea></label>
+        <label class="field">PRECAUTIONS & COMMON MISTAKES<textarea id="precautions" rows="3"></textarea></label>
+        <label class="field">NOT YET DOCUMENTED<textarea id="unknowns" rows="2" readonly></textarea></label>
+        <button id="approve" class="primary">I have reviewed this. Approve guide ✓</button>
+      </div>
+      <div class="panel hidden" id="complete"><h2>One more piece of wisdom preserved.</h2><p id="completeText"></p><button data-go="library" class="primary">View knowledge library</button> <button id="newSession" class="outline">New session</button></div>
+    </section>
+
+    <section class="view" id="library"><div class="intro"><small>THE KNOWLEDGE ARCHIVE</small><h1>Wisdom, <em>within reach.</em></h1><p>Explore the skills and techniques artisans have reviewed and chosen to share.</p></div><input id="search" class="search" placeholder="Search craft, material, technique or artisan…"><small class="approved">✓ EXPERT APPROVED ONLY</small><div id="guides" class="guides"></div></section>
+
+    <section class="view" id="learn">
+      <div class="intro"><small>LEARN FROM MASTERS</small><h1>Ask with curiosity.<br><em>Learn with context.</em></h1><p>Answers come from approved artisan knowledge. If something hasn't been documented, we'll say so.</p></div>
+      <div class="layout">
+        <div class="panel"><small>YOUR QUESTION</small><div class="field-head"><label class="field" for="learnerQuestion">ASK THE ARCHIVE</label><button type="button" data-wispr-focus="learnerQuestion">Focus for Wispr Flow</button></div><textarea id="learnerQuestion" class="text-entry" rows="4" placeholder="What should I do if cracks appear while drying the pot?"></textarea><div class="row"><button id="learnerMic" class="outline">◉ Browser dictation</button><button id="ask" class="primary">Ask the archive →</button></div><div id="answerBox" class="answer hidden"></div><button id="speakAnswer" class="text hidden">▶ Listen to answer</button></div>
+        <aside class="side"><small>A PROMISE OF HONESTY</small><h2>No invented traditions.</h2><p>KaushalKatha answers from expert-approved records. It does not fill gaps with guesses.</p></aside>
+      </div>
+    </section>
+    <footer>KAUSHALKATHA · PRESERVING KNOWLEDGE, ONE VOICE AT A TIME</footer>
+  </main>
+
+  <div id="modal" class="modal hidden"><div class="dialog"><button id="closeModal" class="close" aria-label="Close">×</button><small>WISPR FLOW · READY WHEN YOU ARE</small><h2>Speak straight into your craft notes.</h2><p>Flow types into the field you focus. KaushalKatha does not access Flow's audio or account.</p><ol><li><b>Choose a field.</b> Use “Focus for Wispr Flow” beside the transcript, answer or learner question.</li><li><b>Activate Flow.</b> Press the shortcut set in Wispr Flow. The text appears in the focused box.</li><li><b>Review and continue.</b> Interview answers save automatically while you dictate. Check the transcript before starting the interview.</li></ol><p class="privacy">Wispr Flow is a separate app and service. Use KaushalKatha's Record button if you also want to keep the original audio in this session.</p><a href="https://wisprflow.ai/" target="_blank" rel="noopener">Wispr Flow details ↗</a></div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
